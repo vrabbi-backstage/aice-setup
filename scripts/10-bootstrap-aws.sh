@@ -48,6 +48,7 @@ catalog:
     aws:
       - accountId: '$ACCOUNT_ID'
         roleName: $BS_ROLE_NAME
+        roleArn: $BS_ROLE_ARN   # the Roadie providers need the full ARN (roleName alone is used as an ARN)
         region: $AWS_REGION
 kubernetes:
   serviceLocatorMethod:
