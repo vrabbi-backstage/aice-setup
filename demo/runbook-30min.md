@@ -4,7 +4,7 @@
 Use the deck without the slides marked `[60 only]` in the speaker notes.
 
 ## T-60 min
-- [ ] `scripts/demo-reset.sh` (resets clones, deletes `aice-shipping-service` if left over)
+- [ ] `scripts/demo-reset.sh --yes` (back to `demo-baseline`: repos, AWS, catalog, local clones). Wait about 5 minutes for the services' CI to redeploy if `main` was reset
 - [ ] AWS up: `kubectl -n shopflow get pods` shows orders + inventory running; the payments/notifications Lambdas exist
 - [ ] `scripts/start-backstage.sh` (GitHub mode + AWS) in a dedicated terminal
 - [ ] Browser tabs: Backstage catalog graph for `orders-service`; `Resource` list filtered to type `lambda-function`;

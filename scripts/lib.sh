@@ -10,6 +10,9 @@ ENV_FILE="${AICE_ENV_FILE:-$HOME/.config/aice/env}"
 REPOS=(aice-setup aice-backstage aice-templates aice-ai-resources \
        aice-orders-service aice-inventory-service aice-payments-service aice-notifications-service)
 SERVICE_REPOS=(aice-notifications-service aice-payments-service aice-inventory-service aice-orders-service)
+# Repos the demo changes (services + AI resources) - pinned to a git tag by demo-baseline.sh
+DEMO_REPOS=("${SERVICE_REPOS[@]}" aice-ai-resources aice-templates)
+BASELINE_TAG="${BASELINE_TAG:-demo-baseline}"
 
 info()  { printf '\033[36m==>\033[0m %s\n' "$*"; }
 ok()    { printf '\033[32m ok\033[0m %s\n' "$*"; }

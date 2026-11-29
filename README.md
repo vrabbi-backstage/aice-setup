@@ -74,7 +74,13 @@ scripts/start-backstage.sh        # now also ingests Lambda/EKS/ECR/DynamoDB and
 * `demo/runbook-60min.md` covers the deep dive (adds the harness evolving, runtime signals, the policy gate and the plugin code).
 * `demo/prompts.md` holds every prompt, ready to paste.
 * `presentation/` has the deck. Slides marked **[60 only]** in their speaker notes are skipped in the 30-minute version.
-* Between runs, `scripts/demo-reset.sh` resets the service clones and deletes repos scaffolded on stage.
+* **Reset between runs.** Once everything is the way you want it on stage, run `scripts/demo-baseline.sh`. It
+  tags `main` of every demo repo as `demo-baseline`. After each run, `scripts/demo-reset.sh` returns to exactly that
+  state. It tears down the AWS resources of services scaffolded on stage, unregisters them from the catalog and deletes their
+  repos. It then force-resets `main` of the services, `aice-ai-resources` and `aice-templates` to the tag (CI redeploys the
+  baseline code), deletes extra branches and open PRs, resets your local clones, and empties `workspace/`. Use `--yes` to skip
+  the prompts and `--local` to touch only your machine. `main` must allow force-pushes (no branch protection or ruleset
+  blocking it) for the reset to work.
 
 ## How the pieces fit
 
