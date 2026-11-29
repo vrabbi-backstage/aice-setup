@@ -4,7 +4,7 @@ set -euo pipefail
 
 SETUP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT_DIR="$(dirname "$SETUP_DIR")"          # the main demo folder (all repos are siblings)
-GH_OWNER="${GH_OWNER:-vrabbi}"
+GH_OWNER="${GH_OWNER:-vrabbi-backstage}"
 ENV_FILE="${AICE_ENV_FILE:-$HOME/.config/aice/env}"
 
 REPOS=(aice-setup aice-backstage aice-templates aice-ai-resources \

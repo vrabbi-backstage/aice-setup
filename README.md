@@ -6,7 +6,7 @@ In the demo, Backstage acts as the context engine for Claude Code. A single MCP 
 the catalog, API contracts, ownership, golden paths, AI skills and rules, AWS infrastructure and
 runtime signals. Hooks put that context in front of the agent at the right moments.
 
-## The repos (all under github.com/vrabbi)
+## The repos (all under github.com/vrabbi-backstage)
 
 | Repo | What it is |
 | --- | --- |
@@ -37,7 +37,7 @@ Prereqs: Node 24.15+, git, `gh` (logged in with `repo`, `workflow`, `delete_repo
 and bash (Git Bash or WSL on Windows).
 
 ```bash
-git clone https://github.com/vrabbi/aice-setup ai-context-engine/aice-setup
+git clone https://github.com/vrabbi-backstage/aice-setup ai-context-engine/aice-setup
 cd ai-context-engine/aice-setup
 scripts/00-prereqs.sh
 scripts/01-configure.sh        # tokens -> ~/.config/aice/env  (needs a GitHub OAuth app, see docs/github-oauth-app.md)

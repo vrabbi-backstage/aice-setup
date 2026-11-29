@@ -13,7 +13,7 @@ provider "aws" {
       owner      = "platform-team"
       system     = "developer-platform"
       managed-by = "terraform"
-      repo       = "github.com/vrabbi/aice-setup"
+      repo       = "github.com/vrabbi-backstage/aice-setup"
     }
   }
 }

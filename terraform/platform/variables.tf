@@ -4,7 +4,7 @@ variable "region" {
 }
 variable "github_owner" {
   type    = string
-  default = "vrabbi"
+  default = "vrabbi-backstage"
 }
 variable "repo_prefix" {
   type        = string

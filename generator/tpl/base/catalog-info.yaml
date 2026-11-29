@@ -5,11 +5,11 @@ metadata:
   title: __TITLE__
   description: __DESCRIPTION__
   annotations:
-    github.com/project-slug: vrabbi/__REPO__
+    github.com/project-slug: vrabbi-backstage/__REPO__
     aice.io/runtime: __RUNTIME_ANNOTATION__
 __K8S_ANNOTATION__  tags: [typescript, __RUNTIME_TAG__]
   links:
-    - url: https://github.com/vrabbi/__REPO__
+    - url: https://github.com/vrabbi-backstage/__REPO__
       title: Repository
 spec:
   type: service

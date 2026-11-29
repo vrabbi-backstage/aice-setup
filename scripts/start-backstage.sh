@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start Backstage (frontend :3000, backend :7007).
-#   start-backstage.sh            GitHub mode: discovers vrabbi/aice-* repos (the live demo)
+#   start-backstage.sh            GitHub mode: discovers vrabbi-backstage/aice-* repos (the live demo)
 #   start-backstage.sh offline    reads sibling folders from disk (rehearsal / bad Wi-Fi)
 # AWS ingestion + Kubernetes are added automatically when app-config.aws.yaml exists
 # (written by 10-bootstrap-aws.sh).

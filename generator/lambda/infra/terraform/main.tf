@@ -22,13 +22,13 @@ provider "aws" {
       system       = "shopflow"
       dependencyOf = "component:default/__NAME__"
       managed-by   = "terraform"
-      repo         = "github.com/vrabbi/__REPO__"
+      repo         = "github.com/vrabbi-backstage/__REPO__"
     }
   }
 }
 
 module "service" {
-  source = "git::https://github.com/vrabbi/aice-setup.git//terraform/modules/lambda-http-service?ref=main"
+  source = "git::https://github.com/vrabbi-backstage/aice-setup.git//terraform/modules/lambda-http-service?ref=main"
 
   name           = "__NAME__"
   description    = "__DESCRIPTION__"

@@ -1,5 +1,5 @@
 # Per-service AWS resources for an EKS-hosted ShopFlow service.
-# The shared cluster lives in vrabbi/aice-setup. Tags wire every resource
+# The shared cluster lives in vrabbi-backstage/aice-setup. Tags wire every resource
 # into the Backstage catalog graph (see the aws-tagging-policy rule).
 terraform {
   required_version = ">= 1.6"
@@ -30,7 +30,7 @@ provider "aws" {
       system       = "shopflow"
       dependencyOf = "component:default/__NAME__"
       managed-by   = "terraform"
-      repo         = "github.com/vrabbi/__REPO__"
+      repo         = "github.com/vrabbi-backstage/__REPO__"
     }
   }
 }

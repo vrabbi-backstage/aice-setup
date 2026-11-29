@@ -8,7 +8,7 @@ Use the deck without the slides marked `[60 only]` in the speaker notes.
 - [ ] AWS up: `kubectl -n shopflow get pods` shows orders + inventory running; the payments/notifications Lambdas exist
 - [ ] `scripts/start-backstage.sh` (GitHub mode + AWS) in a dedicated terminal
 - [ ] Browser tabs: Backstage catalog graph for `orders-service`; `Resource` list filtered to type `lambda-function`;
-      the `notifications-service` entity; GitHub `vrabbi` repositories page
+      the `notifications-service` entity; GitHub `vrabbi-backstage` org repositories page
 - [ ] `scripts/preflight.sh` must print **PREFLIGHT PASSED**
 - [ ] Terminal font ≥ 18pt, 4 tabs: `workspace/`, `aice-orders-service/`, `aice-inventory-service/`, spare
 - [ ] Fallback: screen recordings of demos A-D in `presentation/recordings/` (record them during the rehearsal)

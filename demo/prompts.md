@@ -24,10 +24,10 @@ cd workspace && claude
 Expected: `new-service-golden-path` skill → `find-similar-capabilities` → notices notifications-service
 already sends email, so it declares `notifications-api` + `orders-api` as consumed APIs instead of
 building email → `execute-template` (template `node-microservice`, runtime `lambda`) → the repo
-`vrabbi/aice-shipping-service` is created with hooks, settings, and the matching skills
+`vrabbi-backstage/aice-shipping-service` is created with hooks, settings, and the matching skills
 (`aws-lambda-node`, …) baked in from the catalog. Open the Backstage entity link it returns.
 
-AWS session: `scripts/set-repo-vars.sh aice-shipping-service && gh workflow run ci.yml -R vrabbi/aice-shipping-service`.
+AWS session: `scripts/set-repo-vars.sh aice-shipping-service && gh workflow run ci.yml -R vrabbi-backstage/aice-shipping-service`.
 The pipeline deploys Lambda and API Gateway. About 2 minutes later the Lambda shows up in the catalog
 under the new component (from AWS tags, with no YAML).
 
