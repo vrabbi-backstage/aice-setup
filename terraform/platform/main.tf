@@ -1,9 +1,16 @@
 data "aws_caller_identity" "me" {}
+
+# The caller may be an assumed-role session (e.g. IAM Identity Center / SSO:
+# arn:aws:sts::<acct>:assumed-role/AWSReservedSSO_.../user). EKS access entries need the
+# underlying IAM role ARN, which this data source resolves (path included).
+data "aws_iam_session_context" "me" {
+  arn = data.aws_caller_identity.me.arn
+}
 data "aws_availability_zones" "available" { state = "available" }
 
 locals {
   account_id = data.aws_caller_identity.me.account_id
-  presenter  = var.presenter_principal_arn != "" ? var.presenter_principal_arn : data.aws_caller_identity.me.arn
+  presenter  = var.presenter_principal_arn != "" ? var.presenter_principal_arn : data.aws_iam_session_context.me.issuer_arn
   azs        = slice(data.aws_availability_zones.available.names, 0, 2)
 }
 
