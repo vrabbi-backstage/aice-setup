@@ -6,6 +6,11 @@ variable "github_owner" {
   type    = string
   default = "vrabbi-backstage"
 }
+variable "extra_github_owners" {
+  type        = list(string)
+  default     = ["vrabbi"]
+  description = "Other GitHub owners whose aice-* repos may deploy (e.g. the personal account the repos started in)"
+}
 variable "repo_prefix" {
   type        = string
   default     = "aice-"

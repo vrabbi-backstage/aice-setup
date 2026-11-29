@@ -53,7 +53,12 @@ resource "aws_iam_role" "deploy" {
       Action    = "sts:AssumeRoleWithWebIdentity"
       Condition = {
         StringEquals = { "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com" }
-        StringLike   = { "token.actions.githubusercontent.com:sub" = "repo:${var.github_owner}/${var.repo_prefix}*:ref:refs/heads/main" }
+        # any branch / workflow_dispatch / environment of the aice-* repos, for the org and any extra owners
+        StringLike = {
+          "token.actions.githubusercontent.com:sub" = [
+            for o in distinct(concat([var.github_owner], var.extra_github_owners)) : "repo:${o}/${var.repo_prefix}*:*"
+          ]
+        }
       }
     }]
   })
