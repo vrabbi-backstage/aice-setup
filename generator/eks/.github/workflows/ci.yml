@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # GitHub OIDC -> AWS, no stored keys
+  contents: read
+
+env:
+  SERVICE: __NAME__
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Validate catalog-info.yaml
+        run: npx --yes @roadiehq/backstage-entity-validator@latest catalog-info.yaml
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform apply (ECR, pod identity, endpoint parameter)
+        working-directory: infra/terraform
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" \
+            -backend-config="key=services/${SERVICE}.tfstate" \
+            -backend-config="region=${AWS_REGION}"
+          terraform apply -auto-approve -input=false -var "region=${AWS_REGION}" -var "cluster_name=${{ vars.EKS_CLUSTER_NAME }}"
+          echo "ECR_REPO=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_ENV"
+      - uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push image
+        run: |
+          docker build -t "$ECR_REPO:${GITHUB_SHA}" .
+          docker push "$ECR_REPO:${GITHUB_SHA}"
+      - name: Deploy to EKS
+        run: |
+          aws eks update-kubeconfig --name "${{ vars.EKS_CLUSTER_NAME }}" --region "$AWS_REGION"
+          cd deploy/k8s
+          kustomize edit set image "${SERVICE}=${ECR_REPO}:${GITHUB_SHA}"
+          kubectl apply -k .
+          kubectl -n shopflow rollout status deploy/${SERVICE} --timeout=180s

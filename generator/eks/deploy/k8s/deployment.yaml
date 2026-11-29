@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: __NAME__
+  labels:
+    app: __NAME__
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: __NAME__
+  template:
+    metadata:
+      labels:
+        app: __NAME__
+        backstage.io/kubernetes-id: __NAME__
+    spec:
+      serviceAccountName: __NAME__
+      containers:
+        - name: app
+          image: __NAME__
+          ports:
+            - containerPort: 8080
+          envFrom:
+            # Base URLs of other ShopFlow APIs (<NAME>_API_URL), written by setup/scripts/sync-endpoints.sh
+            - configMapRef:
+                name: shopflow-endpoints
+                optional: true
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8080 }
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }
